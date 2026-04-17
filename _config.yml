@@ -1,0 +1,6 @@
+# Minimal Jekyll config for GitHub Pages. The site is intentionally tiny —
+# only hosts the privacy policy linked from the Android app and Play Console.
+title: VidKit
+description: Android video editor — project site (privacy policy & docs)
+theme: jekyll-theme-minimal
+permalink: /:path/
