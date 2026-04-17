@@ -8,10 +8,11 @@ permalink: /privacy-policy/
 
 *Last updated: {{ site.time | date: "%B %d, %Y" }}*
 
-VidKit is an Android video editor. This policy explains what personal data
-the app processes and how. The short version: your videos stay on your
-device; our ad partner (Google AdMob) may collect advertising identifiers
-and device information to serve ads.
+VidKit is a mobile video editor available on Android and iOS. This policy
+explains what personal data the app processes and how, and applies equally
+to both platforms unless a section notes otherwise. The short version: your
+videos stay on your device; our ad partner (Google AdMob) may collect
+advertising identifiers and device information to serve ads.
 
 ---
 
@@ -24,11 +25,14 @@ Our advertising partner **Google AdMob** may collect your advertising ID,
 device information, and ad-interaction data to serve and measure ads — see
 **Advertising** below for details.
 
-## 2. Internet Permission
+## 2. Network Access
 
-VidKit requests `INTERNET` and `ACCESS_NETWORK_STATE` permissions. These are
-used **only** to fetch ads through Google AdMob. VidKit does not send any
-analytics, telemetry, or crash reports to our own servers.
+VidKit uses network access **only** to fetch ads through Google AdMob. It
+does not send any analytics, telemetry, or crash reports to our own servers.
+
+On Android, the app declares the `INTERNET` and `ACCESS_NETWORK_STATE`
+permissions. On iOS, standard network access is used; no additional
+permission prompts are required.
 
 ## 3. Storage
 
@@ -38,34 +42,47 @@ uploaded anywhere by VidKit.
 
 ## 4. Microphone
 
-The `RECORD_AUDIO` permission is requested at runtime and used only when you
+VidKit requests microphone access at runtime and uses it **only** when you
 choose to record a voiceover. Audio files are written to local storage and
 never transmitted.
 
+- On Android this corresponds to the `RECORD_AUDIO` permission.
+- On iOS this corresponds to the `NSMicrophoneUsageDescription` prompt.
+
 ## 5. Media Access
 
-VidKit reads videos and images you explicitly pick through the Android
-system file picker (Storage Access Framework). It does not scan or index
-your gallery in the background.
+VidKit reads videos and images that you explicitly pick through the
+platform's system media picker — Storage Access Framework on Android, and
+`PHPickerViewController` on iOS. It does not scan or index your gallery in
+the background.
 
 ## 6. Advertising
 
-VidKit displays ads through **Google AdMob** to support free development.
-When ads are served, AdMob and Google may access or collect:
+VidKit displays ads through **Google AdMob** on both Android and iOS to
+support free development. When ads are served, AdMob and Google may access
+or collect:
 
-- Your Android **advertising ID** (AAID)
-- Device information (model, OS version, language, IP-based coarse region)
-- Ad impressions, clicks, and interaction events
-- Rewarded-ad completion signals (for the "Remove watermark" feature)
+- Your device's **advertising identifier** — Android Advertising ID (AAID)
+  on Android, Identifier for Advertisers (IDFA) on iOS.
+- Device information (model, OS version, language, IP-based coarse region).
+- Ad impressions, clicks, and interaction events.
+- Rewarded-ad completion signals (for the "Remove watermark" feature).
 
-**Consent (EU / EEA / UK):** On first launch, VidKit shows the Google
-User Messaging Platform (UMP) consent form. Your choice controls whether
-personalised ads are requested; either way, AdMob must log impression
-delivery to serve ads at all.
+**Consent (EU / EEA / UK and other jurisdictions):** On first launch,
+VidKit shows a consent form via Google's User Messaging Platform (UMP).
+Your choice controls whether personalised ads are requested; either way,
+AdMob must log impression delivery to serve ads at all.
 
-**Opting out or resetting your ad ID:** You can change your ad preferences
-at any time in Android's system Settings → Privacy → Ads. There you can
-reset your advertising ID or opt out of ad personalisation.
+**iOS App Tracking Transparency (ATT):** On iOS 14.5 and later, Apple
+additionally requires a system-level tracking prompt before any app can
+access the IDFA. If you decline, ads still appear but are non-personalised.
+
+**Opting out or resetting your ad ID:**
+
+- **Android:** Settings → Privacy → Ads. You can reset your Advertising ID
+  or opt out of ad personalisation.
+- **iOS:** Settings → Privacy & Security → Tracking (toggle per-app), and
+  Settings → Privacy & Security → Apple Advertising (personalised ads).
 
 For Google's practices, see Google's own privacy policy:
 <https://policies.google.com/privacy>
@@ -76,9 +93,9 @@ and AdMob's partner list:
 
 VidKit integrates the following third-party components:
 
-- **FFmpegKit** — video encoding/decoding, runs locally.
+- **FFmpegKit** — video encoding/decoding, runs locally on both platforms.
 - **Vosk** — on-device speech-to-text for caption generation.
-- **Jetpack Compose** and AndroidX libraries — UI.
+- Native UI frameworks — Jetpack Compose on Android, SwiftUI on iOS.
 - **Google Mobile Ads SDK + User Messaging Platform** — advertising and
   consent only; see Section 6.
 
@@ -101,4 +118,4 @@ acceptance.
 ## 10. Contact
 
 For privacy-related questions or requests, please reach out to the
-developer through the Play Store listing page.
+developer through the App Store or Play Store listing page.

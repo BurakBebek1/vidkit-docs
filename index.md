@@ -5,7 +5,7 @@ title: VidKit
 
 # VidKit
 
-An Android video editor that runs entirely on your device.
+A mobile video editor for Android and iOS that runs entirely on your device.
 
 ## Links
 
